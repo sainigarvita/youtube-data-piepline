@@ -107,7 +107,7 @@ try:
 except Exception as e:
     logger.warn(f"Could not load reference data: {e}. Proceeding without category names.")
 
-# ✅ Always guarantee category_name exists
+# Always guarantee category_name exists
 if "category_name" not in stats_df.columns:
     stats_df = stats_df.withColumn("category_name", F.lit("Unknown"))
 else:
